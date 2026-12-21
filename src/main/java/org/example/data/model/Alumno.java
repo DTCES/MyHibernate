@@ -120,5 +120,13 @@ public class Alumno {
     public void setCurso(Curso curso) {
         this.curso = curso;
     }
+
+    public Set<Asignatura> getAsignaturas() {
+        return asignaturas;
+    }
+
+    public void setAsignaturas(Set<Asignatura> asignaturas) {
+        this.asignaturas = asignaturas;
+    }
 }
 
