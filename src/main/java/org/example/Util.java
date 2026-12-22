@@ -1,22 +1,38 @@
 package org.example;
 
 import org.example.data.HibernateUtil;
-import org.example.data.model.Alumno;
-import org.hibernate.*;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
 
-public class Util {
-    public void FetchAlumno(String text){
+import java.util.function.Function;
 
-        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+public interface Util {
+
+
+    default <T> T enTransaccion(
+            Function<Session, T> operacion) {
+
+        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
+
             Transaction tx = session.beginTransaction();
 
-            Alumno a = session.find(Alumno.class, 1L);   // persistente
-            a.setNotaMedia(9.5);                        // solo modificamos el objeto...
+            try {
 
-            tx.commit();                                // ...y Hibernate ejecuta:
-            // UPDATE alumnos SET nota_media=? WHERE id=?
+                T resultado = operacion.apply(session);
+
+                tx.commit();
+
+                return resultado;
+
+            } catch (RuntimeException e) {
+
+                if (tx.isActive()) {
+                    tx.rollback();
+                }
+
+                throw e;
+            }
         }
-
-
     }
+
 }

@@ -3,7 +3,8 @@ package org.example.data.model;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
-import java.util.*;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity                                   // es una entidad persistente
 @Table(name = "alumnos")                  // tabla (por defecto, el nombre de la clase)
