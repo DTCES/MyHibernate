@@ -1,3 +1,3 @@
 package org.example.data.model;
 
-public enum Modalidad { PRESENCIAL, DISTANCIA }
+public enum Modalidad {PRESENCIAL, DISTANCIA}
