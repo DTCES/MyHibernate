@@ -7,7 +7,7 @@ import org.hibernate.*;
 public class Util {
     public void FetchAlumno(String text){
 
-        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             Transaction tx = session.beginTransaction();
 
             Alumno a = session.find(Alumno.class, 1L);   // persistente
